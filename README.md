@@ -1,70 +1,221 @@
-# Getting Started with Create React App
+# 📝 Task Manager App (Full Stack)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack Task Manager application built using:
 
-## Available Scripts
+* **Frontend:** React (React Router v6)
+* **Backend:** Node.js + Express
+* **Database:** SQLite
+* **Authentication:** JWT (JSON Web Token)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+# 🚀 Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🔐 Authentication
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* User Login
+* JWT Token-based Authentication
+* Protected Routes
 
-### `npm test`
+## ✅ Tasks
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* Add Task
+* View Tasks
+* Delete Task
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# 🏗️ Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📁 Frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+ ├── components/
+ │    ├── Header/
+ │    ├── Home/
+ │    ├── LoginForm/
+ │    ├── Tasks/
+ ├── App.js
+ ├── index.js
+```
 
-### `npm run eject`
+## 📁 Backend
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+server.js
+taskManager.db
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# ⚙️ Installation & Setup
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔹 1. Clone the repository
 
-## Learn More
+```
+git clone <your-repo-url>
+cd task-manager
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔹 2. Backend Setup
 
-### Code Splitting
+### Install dependencies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```
+npm install express sqlite3 sqlite bcrypt jsonwebtoken
+```
 
-### Analyzing the Bundle Size
+### Run backend server
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+node server.js
+```
 
-### Making a Progressive Web App
+👉 Server runs at:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```
+http://localhost:3000
+```
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🔹 3. Frontend Setup
 
-### Deployment
+### Install dependencies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```
+npm install react-router-dom js-cookie
+```
 
-### `npm run build` fails to minify
+### Run frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+npm start
+```
+
+👉 Frontend runs at:
+
+```
+http://localhost:3000 (or 3001 if busy)
+```
+
+---
+
+# 🔗 API Endpoints
+
+## 🔐 Authentication
+
+### Login
+
+```
+POST /login/
+```
+
+**Request Body:**
+
+```
+{
+  "username": "user",
+  "password": "password"
+}
+```
+
+**Response:**
+
+```
+{
+  "jwtToken": "token"
+}
+```
+
+---
+
+## 📌 Tasks APIs
+
+### Get All Tasks
+
+```
+GET /tasks/
+```
+
+### Create Task
+
+```
+POST /tasks/
+```
+
+**Body:**
+
+```
+{
+  "title": "New Task"
+}
+```
+
+### Delete Task
+
+```
+DELETE /tasks/:id/
+```
+
+---
+
+# 🔒 Authentication Flow
+
+1. User logs in
+2. Server returns JWT token
+3. Token stored in browser cookies
+4. Token sent in every request:
+
+```
+Authorization: Bearer <jwt_token>
+```
+
+---
+
+# ⚠️ Important Notes
+
+* Always include `/` at end of API routes
+* Backend must be running before frontend
+* JWT token expires when browser is cleared (cookie-based)
+
+---
+
+# 🛠️ Technologies Used
+
+* React
+* React Router DOM (v6)
+* Node.js
+* Express.js
+* SQLite
+* JWT
+* bcrypt
+
+---
+
+# 📸 Screens
+
+* Login Page
+* Home Page
+* Tasks Page
+
+---
+
+# 🔥 Future Improvements
+
+* ✏️ Edit Task
+* ✅ Mark Task Completed
+* 🧑‍💻 Register Page
+* 🎨 UI Styling
+* 🌐 Deployment
+
+---
+
+# 🙌 Author
+
+Developed as a full-stack practice project.
+
+---
